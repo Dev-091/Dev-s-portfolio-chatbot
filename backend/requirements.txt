@@ -1,0 +1,24 @@
+
+# ==============================
+# DEV'S PORTFOLIO CHATBOT
+# Python Backend Dependencies
+# ==============================
+
+# Backend Framework
+fastapi
+
+# ASGI Server
+uvicorn[standard]
+
+# LLM Integration
+groq
+
+# Environment Variables
+python-dotenv
+
+# Data Validation
+pydantic
+
+# Testing
+pytest
+httpx
