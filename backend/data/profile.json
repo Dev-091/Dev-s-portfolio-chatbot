@@ -1,0 +1,105 @@
+
+{
+  "personal_info": {
+    "name": "Dev Sharma",
+    "education": {
+      "degree": "B.Tech",
+      "field": "Computer Science Engineering (AI)",
+      "institution": "Poornima Institute of Engineering and Technology, Jaipur"
+    },
+    "year" : "2023-2027",
+    "phone": "+91 9680567580"
+  },
+    "professional_summary": "",
+  "skills": {
+    "programming_languages": [
+      "Python",
+      "PostgreSQL"
+    ],
+    "backend": [
+      "FastAPI"
+    ],
+    "ai_ml": [
+      "LLMs",
+      "Generative AI",
+      "Prompt Engineering",
+      "RAG",
+      "Embeddings",
+      "LangChain",
+      "Hugging Face",
+      "FAISS",
+      "AI Agents",
+      "MCP"
+    ],
+    "cloud_devops": [
+      "Docker",
+      "AWS"
+    ],
+    "tools": [
+      "Groq",
+      "OpenAI API",
+      "n8n"
+    ]
+  },
+  "projects": [
+    {
+      "name": "Smart Research Assistant",
+      "description": "",
+      "technologies": [
+        "LangChain",
+        "Hugging Face",
+        "FAISS",
+        "Groq"
+      ],
+      "github_url": "https://github.com/Dev-091/smart-research-assistant",
+      "status": "Needs verification"
+    },
+    {
+      "name": "AI Resume Optimizer",
+      "description": "",
+      "technologies": [],
+      "github_url": "",
+      "status": "Needs verification"
+    },
+    {
+      "name": "AI Workflow Automation Platform",
+      "description": "",
+      "technologies": [
+        "n8n",
+        "OpenAI API",
+        "Groq"
+      ],
+      "github_url": "",
+      "status": "Needs verification"
+    }
+  ],
+  "experience": [
+    {
+      "company": "Celebal Technologies",
+      "role": "Data Science Intern",
+      "description": "",
+      "duration": ""
+    },
+    {
+      "company": "Pedestal Technoworld",
+      "role": "Web Development Intern",
+      "description": "",
+      "duration": ""
+    }
+  ],
+  "certifications": [
+    {
+      "name": "OCI Generative AI Professional",
+      "issuer": "Oracle"
+    },
+    {
+      "name": "OCI AI Foundations Associate",
+      "issuer": "Oracle"
+    },
+    {
+      "name": "AWS Academy Graduate - Cloud Foundations",
+      "issuer": "AWS Academy"
+    }
+  ],
+  "achievements": []
+}
