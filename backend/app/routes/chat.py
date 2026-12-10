@@ -11,7 +11,7 @@ from app.services.session_service import (
     add_message
 )
 from app.prompts.system_prompt import build_system_prompt
-
+from app.services.session_service import get_jd_context
 
 router = APIRouter(
     prefix="/chat",
@@ -54,11 +54,13 @@ def chat(request: ChatRequest):
         # Retrieve previous conversation
         history = get_conversation_history(session_id)
 
+        jd_context = get_jd_context(session_id)
+
         # Load professional profile
         profile = get_profile()
 
         # Build system prompt
-        system_prompt = build_system_prompt(profile)
+        system_prompt = build_system_prompt(profile, jd_context)
 
         # Generate contextual response
         answer = generate_response(

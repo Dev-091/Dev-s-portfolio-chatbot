@@ -2,7 +2,7 @@
 import json
 
 
-def build_system_prompt(profile: dict) -> str:
+def build_system_prompt(profile: dict, jd_context: None) -> str:
     """
     Build an advanced system prompt for Dev's Portfolio Chatbot.
 
@@ -16,6 +16,16 @@ def build_system_prompt(profile: dict) -> str:
     # Convert Python dictionary into readable JSON
     profile_context = json.dumps(
         profile,
+        indent=2,
+        ensure_ascii=False
+    )
+
+
+    jd_context_text = "No active job description is available."
+
+    if jd_context and jd_context.get("jd_analysis"):
+        jd_context_text = json.dumps(
+        jd_context,
         indent=2,
         ensure_ascii=False
     )
@@ -76,6 +86,18 @@ Rules for using profile information:
 
 If information is missing, communicate that clearly.
 
+CURRENT JOB DESCRIPTION CONTEXT:
+
+{jd_context_text}
+
+JD CONTEXT RULES:
+
+1. Use this context when answering JD-related follow-up questions.
+2. Do not confuse JD requirements with candidate skills.
+3. Use matching_result as the source for previous matching findings.
+4. Do not invent missing skills or experience.
+5. If no JD context exists, ask the recruiter to analyze a job description first.
+6. If the recruiter provides a new JD, treat it as a new analysis context.
 # 4. STRICT CONSTRAINTS
 
 You MUST follow these constraints:

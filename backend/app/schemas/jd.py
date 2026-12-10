@@ -5,9 +5,10 @@ from pydantic import BaseModel, Field
 
 
 class JDRequest(BaseModel):
-    """
-    Recruiter's job description input.
-    """
+    session_id: Optional[str] = Field(
+        default=None,
+        max_length=100
+    )
 
     job_description: str = Field(
         min_length=50,

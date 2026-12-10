@@ -17,7 +17,9 @@ def create_session() -> str:
 
     sessions[session_id] = {
         "history": [],
-        "current_jd": None
+        "current_jd": None,
+        "jd_analysis": None,
+    "matching_result": None
     }
 
     return session_id
@@ -75,5 +77,35 @@ def clear_session(session_id: str):
 
     session["history"] = []
     session["current_jd"] = None
+    session["jd_analysis"] = None
+    session["matching_result"] = None
 
     return True
+
+def save_jd_context(
+    session_id: str,
+    current_jd: str,
+    jd_analysis: dict,
+    matching_result: dict
+):
+    session = get_session(session_id)
+
+    if session is None:
+        raise ValueError("Session does not exist.")
+
+    session["current_jd"] = current_jd
+    session["jd_analysis"] = jd_analysis
+    session["matching_result"] = matching_result
+
+
+def get_jd_context(session_id: str):
+    session = get_session(session_id)
+
+    if session is None:
+        return None
+
+    return {
+        "current_jd": session["current_jd"],
+        "jd_analysis": session["jd_analysis"],
+        "matching_result": session["matching_result"]
+    }
