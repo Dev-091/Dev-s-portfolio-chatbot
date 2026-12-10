@@ -2,16 +2,17 @@
 import json
 from pathlib import Path
 
-# Locate the backend directory
+
+# Locate backend directory
 BASE_DIR = Path(__file__).resolve().parents[2]
 
 # Locate profile.json
 PROFILE_PATH = BASE_DIR / "data" / "profile.json"
 
 
-def get_profile():
+def get_profile() -> dict:
     """
-    Read and return professional profile data.
+    Read and return Dev's professional profile.
     """
 
     try:
@@ -21,7 +22,11 @@ def get_profile():
         return profile_data
 
     except FileNotFoundError:
-        raise FileNotFoundError("Profile JSON file not found.")
+        raise FileNotFoundError(
+            f"Profile file not found: {PROFILE_PATH}"
+        )
 
-    except json.JSONDecodeError:
-        raise ValueError("Profile JSON contains invalid syntax.")
+    except json.JSONDecodeError as error:
+        raise ValueError(
+            f"Invalid JSON in profile.json: {error}"
+        )

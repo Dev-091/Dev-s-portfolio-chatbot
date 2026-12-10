@@ -2,6 +2,7 @@
 from fastapi import FastAPI
 
 from app.routes.profile import router as profile_router
+from app.routes.chat import router as chat_router
 
 app = FastAPI(
     title="Dev's Portfolio Chatbot API",
@@ -28,3 +29,6 @@ def health_check():
 
 # Register profile routes
 app.include_router(profile_router)
+
+# Register chat routes
+app.include_router(chat_router)
