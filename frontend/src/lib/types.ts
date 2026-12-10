@@ -1,0 +1,5 @@
+export type ChatMessage = { id: string; role: "user" | "assistant" | "error"; content: string };
+export type JDAnalysis = { job_title?: string | null; company?: string | null; required_skills?: string[]; preferred_skills?: string[]; responsibilities?: string[]; technical_requirements?: string[]; qualifications?: string[]; experience_required?: string | null; education_required?: string | null };
+export type MatchingResult = { overall_score?: number | null; matched_skills?: string[]; missing_skills?: string[]; relevant_projects?: Array<{ project_name?: string; relevance?: string }>; relevant_experience?: Array<{ role?: string; company?: string; relevance?: string }>; strengths?: string[]; improvement_areas?: string[]; score_explanation?: string };
+export type JDResponse = { session_id: string; jd_analysis?: JDAnalysis; matching_result?: MatchingResult };
+export type Profile = { personal_info?: { name?: string; education?: { degree?: string; field?: string } }; skills?: Record<string, string[]>; experience?: Array<{ role?: string; company?: string }> };

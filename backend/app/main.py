@@ -1,5 +1,6 @@
 
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 
 from app.routes.profile import router as profile_router
 from app.routes.chat import router as chat_router
@@ -9,6 +10,18 @@ app = FastAPI(
     title="Dev's Portfolio Chatbot API",
     description="AI-powered conversational portfolio of Dev Sharma",
     version="1.0.0"
+)
+
+# CORS configuration
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:3000",
+        "http://127.0.0.1:3000"
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 
@@ -28,11 +41,6 @@ def health_check():
     }
 
 
-# Register profile routes
 app.include_router(profile_router)
-
-# Register chat routes
 app.include_router(chat_router)
-
-# Register JD routes
 app.include_router(jd_router)

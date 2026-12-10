@@ -1,69 +1,36 @@
-import Image from "next/image";
+"use client";
+/* eslint-disable react-hooks/set-state-in-effect */
+import { FormEvent, KeyboardEvent, useEffect, useRef, useState } from "react";
+import { api } from "../lib/api";
+import { clearSession, readMessages, readSession, saveMessages, saveSession } from "../lib/session";
+import type { ChatMessage, JDAnalysis, MatchingResult, Profile } from "../lib/types";
+
+const suggestions = [["Technical skills", "What are Dev's strongest technical skills?", "⌁"], ["Projects", "Explain Dev's Smart Research Assistant project.", "▣"], ["Experience", "Tell me about Dev's internship experience.", "◷"], ["Job matching", "Analyze my Job Description.", "⌘"]];
+function Icon({ children }: { children: string }) { return <span className="icon">{children}</span>; }
 
 export default function Home() {
-  return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
-  );
+  const [messages, setMessages] = useState<ChatMessage[]>([]), [sessionId, setSessionId] = useState<string | null>(null), [input, setInput] = useState(""), [view, setView] = useState<"chat" | "jd">("chat"), [loading, setLoading] = useState(false), [error, setError] = useState(""), [jd, setJd] = useState(""), [jdAnalysis, setJdAnalysis] = useState<JDAnalysis | null>(null), [match, setMatch] = useState<MatchingResult | null>(null), [profile, setProfile] = useState<Profile | null>(null);
+  const bottomRef = useRef<HTMLDivElement>(null);
+  useEffect(() => { setSessionId(readSession()); setMessages(readMessages()); api.getProfile().then(setProfile).catch(() => undefined); }, []);
+  useEffect(() => { saveMessages(messages); bottomRef.current?.scrollIntoView({ behavior: "smooth" }); }, [messages]);
+  async function ensureSession() { if (sessionId) return sessionId; const result = await api.createSession(); setSessionId(result.session_id); saveSession(result.session_id); return result.session_id; }
+  async function sendMessage(text = input) { const message = text.trim(); if (!message || loading) return; setInput(""); setError(""); setLoading(true); setMessages((current) => [...current, { id: crypto.randomUUID(), role: "user", content: message }]); try { const id = await ensureSession(); const response = await api.sendChat(id, message); setMessages((current) => [...current, { id: crypto.randomUUID(), role: "assistant", content: response.answer }]); } catch (cause) { setError(cause instanceof Error ? cause.message : "Something went wrong."); setMessages((current) => [...current, { id: crypto.randomUUID(), role: "error", content: "I couldn't complete that request. Please try again." }]); } finally { setLoading(false); } }
+  function submit(event: FormEvent) { event.preventDefault(); void sendMessage(); }
+  function keyDown(event: KeyboardEvent<HTMLTextAreaElement>) { if (event.key === "Enter" && !event.shiftKey) { event.preventDefault(); void sendMessage(); } }
+  async function analyzeJD(event: FormEvent) { event.preventDefault(); if (jd.trim().length < 50 || loading) return; setLoading(true); setError(""); try { const id = await ensureSession(); const result = await api.matchJD(id, jd.trim()); setJdAnalysis(result.jd_analysis || null); setMatch(result.matching_result || null); } catch (cause) { setError(cause instanceof Error ? cause.message : "Unable to analyze this job description."); } finally { setLoading(false); } }
+  function newChat() { clearSession(); setSessionId(null); setMessages([]); setError(""); setView("chat"); setJdAnalysis(null); setMatch(null); }
+  return <main className="app-shell"><aside className="sidebar"><div className="brand"><div className="brand-mark">D</div><span>Dev&apos;s portfolio chatbot</span></div><button className="new-chat" onClick={newChat}><span>＋</span> New chat</button><nav className="nav"><button className={view === "chat" ? "nav-item active" : "nav-item"} onClick={() => setView("chat")}><Icon>⌁</Icon> Chat</button><button className={view === "jd" ? "nav-item active" : "nav-item"} onClick={() => setView("jd")}><Icon>▤</Icon> JD Analyzer</button></nav><div className="sidebar-bottom"><div className="about"><span className="eyebrow">ABOUT DEV</span><p>{profile?.personal_info?.name || "Dev Sharma"}</p><small>{profile?.personal_info?.education?.field || "AI-focused computer science student"}</small></div><div className="status"><span /> Backend connected via FastAPI</div></div></aside><section className="main-panel"><header className="topbar"><span className="mobile-brand">Dev&apos;s portfolio chatbot</span><span className="topbar-label">{view === "chat" ? "Profile assistant" : "Recruiter tools"}</span><span className="secure"><span /> Session private</span></header>{view === "chat" ? <ChatView messages={messages} loading={loading} error={error} input={input} setInput={setInput} submit={submit} keyDown={keyDown} sendMessage={sendMessage} bottomRef={bottomRef} setView={setView} /> : <JDView jd={jd} setJd={setJd} loading={loading} error={error} analyzeJD={analyzeJD} setView={setView} jdAnalysis={jdAnalysis} match={match} />}</section></main>;
 }
+
+function ChatView({ messages, loading, error, input, setInput, submit, keyDown, sendMessage, bottomRef, setView }: { messages: ChatMessage[]; loading: boolean; error: string; input: string; setInput: (v: string) => void; submit: (e: FormEvent) => void; keyDown: (e: KeyboardEvent<HTMLTextAreaElement>) => void; sendMessage: (text?: string) => void; bottomRef: React.RefObject<HTMLDivElement | null>; setView: (v: "chat" | "jd") => void }) {
+  return <div className="chat-view"><div className="conversation">{messages.length === 0 ? <div className="empty-state"><div className="welcome-mark">✦</div><h1>Explore Dev&apos;s<br /><em>Professional Profile</em></h1><p>Ask me about Dev&apos;s technical skills, projects, experience and achievements.</p><div className="suggestion-grid">{suggestions.map(([label, text, icon]) => <button className="suggestion" key={label} onClick={() => label === "Job matching" ? setView("jd") : void sendMessage(text)}><span className="suggestion-icon">{icon}</span><span><b>{label}</b><small>{text}</small></span><span className="arrow">↗</span></button>)}</div></div> : <div className="message-list">{messages.map((message) => <div className={`message-row ${message.role}`} key={message.id}><div className="avatar">{message.role === "user" ? "D" : "✦"}</div><div className="message-content"><span className="message-name">{message.role === "user" ? "You" : message.role === "error" ? "System" : "Dev&apos;s assistant"}</span><p>{message.content}</p></div></div>)}{loading && <div className="message-row assistant"><div className="avatar">✦</div><div className="typing"><i /><i /><i /></div></div>}<div ref={bottomRef} /></div>}</div>{error && <div className="error-banner">{error}</div>}<form className="chat-input-wrap" onSubmit={submit}><div className="input-box"><textarea value={input} onChange={(event) => setInput(event.target.value)} onKeyDown={keyDown} placeholder="Ask anything about Dev..." rows={1} aria-label="Message" /><button className="send-button" disabled={!input.trim() || loading}>↑</button></div><small>Enter to send · Shift + Enter for a new line</small></form></div>;
+}
+
+function JDView({ jd, setJd, loading, error, analyzeJD, setView, jdAnalysis, match }: { jd: string; setJd: (v: string) => void; loading: boolean; error: string; analyzeJD: (e: FormEvent) => void; setView: (v: "chat" | "jd") => void; jdAnalysis: JDAnalysis | null; match: MatchingResult | null }) {
+  return <div className="jd-view"><div className="jd-header"><div><span className="eyebrow">RECRUITER TOOL</span><h1>Job Description <em>Analyzer</em></h1><p>Compare a job description with Dev&apos;s professional profile.</p></div><button className="back-button" onClick={() => setView("chat")}>← Back to chat</button></div><form className="jd-form" onSubmit={analyzeJD}><label htmlFor="jd">Paste a job description</label><textarea id="jd" value={jd} onChange={(event) => setJd(event.target.value)} placeholder="Paste the full job description here..." rows={10} /><div className="form-footer"><span>{jd.length.toLocaleString()} / 15,000 characters</span><button className="primary-button" disabled={jd.trim().length < 50 || loading}>{loading ? "Analyzing..." : "Analyze job description →"}</button></div></form>{error && <div className="error-banner">{error}</div>}{(match || jdAnalysis) && <MatchResult analysis={jdAnalysis} match={match} />}</div>;
+}
+
+function MatchResult({ analysis, match }: { analysis: JDAnalysis | null; match: MatchingResult | null }) { const score = match?.overall_score; return <section className="results"><div className="results-heading"><div><span className="eyebrow">ANALYSIS COMPLETE</span><h2>Match results</h2></div><div className="score"><strong>{typeof score === "number" ? score : "—"}</strong><span>/ 100<br />overall match</span></div></div><div className="score-bar"><span style={{ width: `${Math.max(0, Math.min(100, score || 0))}%` }} /></div>{analysis && <div className="result-section"><h3>JD extraction</h3><div className="detail-grid">{analysis.job_title && <div><span>Role</span><b>{analysis.job_title}</b></div>}{analysis.company && <div><span>Company</span><b>{analysis.company}</b></div>}{analysis.experience_required && <div><span>Experience</span><b>{analysis.experience_required}</b></div>}</div><Tags title="Required skills" values={analysis.required_skills} /></div>}<div className="result-columns"><Tags title="Matched skills" values={match?.matched_skills} /><Tags title="Missing skills" values={match?.missing_skills} /></div><DetailList title="Relevant projects" values={match?.relevant_projects?.map((item) => `${item.project_name || "Project"}: ${item.relevance || "No relevance supplied."}`)} /><DetailList title="Relevant experience" values={match?.relevant_experience?.map((item) => `${item.role || "Role"}${item.company ? ` · ${item.company}` : ""}: ${item.relevance || "No relevance supplied."}`)} /><ResultList title="Strengths" values={match?.strengths} /><ResultList title="Improvement areas" values={match?.improvement_areas} />{match?.score_explanation && <div className="explanation"><h3>Score explanation</h3><p>{match.score_explanation}</p></div>}</section>; }
+function Tags({ title, values = [] }: { title: string; values?: string[] }) { return <div className="result-section"><h3>{title}</h3>{values.length ? <div className="tags">{values.map((value) => <span key={value}>{value}</span>)}</div> : <p className="muted">No data returned.</p>}</div>; }
+function ResultList({ title, values = [] }: { title: string; values?: string[] }) { return <div className="result-section"><h3>{title}</h3>{values.length ? <ul>{values.map((value) => <li key={value}>{value}</li>)}</ul> : <p className="muted">No data returned.</p>}</div>; }
+function DetailList({ title, values = [] }: { title: string; values?: string[] }) { return <div className="result-section"><h3>{title}</h3>{values.length ? <ul>{values.map((value) => <li key={value}>{value}</li>)}</ul> : <p className="muted">No data returned.</p>}</div>; }
