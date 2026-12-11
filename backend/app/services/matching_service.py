@@ -47,6 +47,9 @@ def match_job_description(
         raise ValueError("Groq returned invalid JSON.") from error
 
     except ValidationError as error:
-        raise ValueError(
-            "Matching result does not match the required schema."
-        ) from error
+     print("JD MATCHING VALIDATION ERRORS:")
+     print(error.errors())
+
+    raise ValueError(
+        "Matching result does not match the required schema."
+    ) from error
