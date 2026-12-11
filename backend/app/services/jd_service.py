@@ -27,7 +27,7 @@ def analyze_job_description(job_description: str) -> JDAnalysis:
             }
         ],
         temperature=0.1,
-        max_completion_tokens=2000,
+        max_completion_tokens=5000,
         response_format={
             "type": "json_object"
         }
@@ -49,12 +49,10 @@ def analyze_job_description(job_description: str) -> JDAnalysis:
 
         return validated_data
 
-    except json.JSONDecodeError as error:
-        raise ValueError(
-            "Groq returned invalid JSON."
-        ) from error
-
     except ValidationError as error:
+        print("JD EXTRACTION VALIDATION ERRORS:")
+        print(error.errors())
+
         raise ValueError(
             "Extracted JD data does not match the required schema."
         ) from error

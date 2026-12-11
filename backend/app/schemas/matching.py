@@ -29,4 +29,7 @@ class JDMatchResult(BaseModel):
     strengths: list[str] = Field(default_factory=list)
     improvement_areas: list[str] = Field(default_factory=list)
 
-    score_explanation: str
+    score_explanation: str = Field(
+        min_length=10,
+        description="Explain the score using evidence from the candidate profile and JD."
+    )

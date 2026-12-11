@@ -58,6 +58,20 @@ candidate meets any requirement.
 A missing category must not be treated as matching evidence.
 Do not award points for unsupported claims.
 
+STRICT JSON COMPLETENESS RULES:
+
+1. Every key in the required JSON structure is mandatory.
+2. Never omit any key, even if its value is unavailable.
+3. score_explanation must always contain a meaningful explanation
+   of the assigned score.
+4. strengths and improvement_areas must always be present.
+5. relevant_projects and relevant_experience must always be present.
+6. If no relevant project or experience exists, return an empty array.
+7. Never use null for fields that require strings, integers or arrays.
+8. Do not return additional keys outside the defined structure.
+9. Before responding, verify that every required key is present.
+10. Return exactly one complete JSON object.
+
 OUTPUT REQUIREMENTS:
 
 Return only valid JSON matching this structure:
