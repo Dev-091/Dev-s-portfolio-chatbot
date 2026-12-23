@@ -10,81 +10,68 @@
     "year" : "2023-2027",
     "phone": "+91 9680567580"
   },
-    "professional_summary": "",
+  "professional_summary": "AI Engineer with hands-on experience building Retrieval-Augmented Generation (RAG) systems, LLM-powered applications and intelligent workflow automation. Skilled in Python, LangChain, Hugging Face, FAISS, Groq, prompt engineering and API integrations.",
   "skills": {
     "programming_languages": [
       "Python",
-      "PostgreSQL"
-    ],
-    "backend": [
-      "FastAPI"
+      "SQL"
     ],
     "ai_ml": [
-      "LLMs",
-      "Generative AI",
-      "Prompt Engineering",
-      "RAG",
-      "Embeddings",
-      "LangChain",
-      "Hugging Face",
-      "FAISS",
-      "AI Agents",
-      "MCP"
+      "Large Language Models (LLMs)", "Prompt Engineering", "Retrieval-Augmented Generation (RAG)",
+      "Embeddings", "Vector Search", "Few-Shot Prompting", "LLM Integration", "Structured Outputs",
+      "AI Agents", "FAISS"
     ],
-    "cloud_devops": [
-      "Docker",
-      "AWS"
+    "frameworks": [
+      "FastAPI", "Streamlit", "LangChain", "Hugging Face"
     ],
-    "tools": [
-      "Groq",
-      "OpenAI API",
-      "n8n"
-    ]
+    "AI Automation & tools": [
+      "n8n", "ChatGPT", "GitHub Copilot", "AI-assisted Development", "Workflow Automation", "Gemini", "Claude"
+    ],
+    "Cloud & Tools":[ "Docker", "AWS", "Git", "GitHub" ]
   },
   "projects": [
     {
       "name": "Smart Research Assistant",
-      "description": "",
+      "description": " Developed a RAG application that provides context-aware answers from user-provided research documents.Implemented document processing, text embeddings and vector search using Hugging Face and FAISS.Integrated LangChain and the Groq API to generate answers grounded in retrieved document context.",
       "technologies": [
         "LangChain",
         "Hugging Face",
         "FAISS",
-        "Groq"
+        "Groq",
+        "Python"
       ],
       "github_url": "https://github.com/Dev-091/smart-research-assistant",
-      "status": "Needs verification"
+      "LIve Demo": "https://smart-research-assistant-by-dev-sharma.streamlit.app/"
     },
     {
       "name": "AI Resume Optimizer",
-      "description": "",
-      "technologies": [],
-      "github_url": "",
-      "status": "Needs verification"
+      "description": "Developed an AI-powered application to analyze resumes against job descriptions.Implemented job requirement matching and AI-assisted resume enhancement.Incorporated GitHub profile verification into the candidate evaluation workflow",
+      "technologies": ["Python", "LLMs", "Prompt Engineering", "API Integration"],
+      "github_url": "https://github.com/Dev-091/resume-optimizer",
+      "LIve Demo":"https://resume-optimizer-by-dev-sharma.streamlit.app/"
     },
     {
-      "name": "AI Workflow Automation Platform",
-      "description": "",
+      "name": "Dev's Portfolio Chatbo",
+      "description": "Developed and deployed an AI-powered conversational portfolio for recruiters to explore professional skills, projects,experience and certifications.Implemented LLM-based conversational responses using structured JSON profile data and session-based conversationmemory.Built a Job Description Analyzer to extract job requirements and evaluate profile suitability using structured AI-generated ",
       "technologies": [
-        "n8n",
-        "OpenAI API",
-        "Groq"
+        "FastAPI, Python, Groq API, Next.js, TypeScript"
       ],
-      "github_url": "",
-      "status": "Needs verification"
+      "github_url": "https://github.com/Dev-091/Dev-s-portfolio-chatbot",
+      "LIve Demo":"https://dev-s-portfolio-chatbot.vercel.app/"
     }
   ],
   "experience": [
     {
       "company": "Celebal Technologies",
       "role": "Data Science Intern",
-      "description": "",
-      "duration": ""
+      "description": "Developed a RAG-based research assistant using LangChain and Hugging Face; implemented document ingestion,embeddings, FAISS retrieval and Groq-powered Q&A.",
+      "duration": "2-3 months"
     },
     {
       "company": "Pedestal Technoworld",
       "role": "Web Development Intern",
-      "description": "",
-      "duration": ""
+      "description": " Developed an adventure-booking website featuring an AI chatbot Using WordPress.",
+      "duration": "1 month"
     }
   ],
   "certifications": [
